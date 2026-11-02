@@ -1,0 +1,11 @@
+citHeader("To cite the package 'easyCODA' in publications please use:")
+
+bibentry(
+     bibtype = "Book",
+     title = "Compositional Data Analysis in Practice",
+     author = c("Michael Greenacre [aut]"),
+     year = "2018",
+     publisher = "Chapman & Hall / CRC Press",
+     address = "Boca Raton, Florida",
+     key = "CoDA-book"
+   )
