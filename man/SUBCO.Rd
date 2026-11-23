@@ -74,10 +74,11 @@ Michael Greenacre
 \code{\link{CONCORD}} 
 }
 \examples{
-# measure how close the Kimberlite compositions are to subcompositional coherence       
+# measure how close the Kimberlite compositions are to subcompositional coherence 
+# this example has been trimmed to meet CRAN's limit on example execution time      
 data(Kimberlite)
 kim <- Kimberlite[,3:24]
-kim.subco <- SUBCO(kim, covariance=FALSE)
+kim.subco <- SUBCO(kim, procrustes=FALSE, distances=FALSE, covariances=FALSE)
 summary(kim.subco)
 }
 \keyword{multivariate}
