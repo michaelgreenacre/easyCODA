@@ -28,6 +28,7 @@ Imports:
     utils
 LazyData: true
 ByteCompile: true
-URL: https://github.com/michaelgreenacre/CODAinPractice/
+URL: https://github.com/michaelgreenacre/easyCODA, https://github.com/michaelgreenacre/CODAinPractice
+BugReports: https://github.com/michaelgreenacre/easyCODA/issues
 NeedsCompilation: no
 
