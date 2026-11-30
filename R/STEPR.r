@@ -26,8 +26,13 @@ STEPR <- function(data, y, method = 1, family = "gaussian",
   if (!method %in% c(1, 2, 3)) {
     stop("Method choice must be 1 (Unconstrained), 2 (No Overlap), or 3 (ALR Subset)")
   }
-  if (method == 3 && (is.na(denom) || denom < 1 || denom > n_cols)) {
-    stop("For Method 3, a valid 'denom' index (denominator column number) must be specified.")
+  if (method == 3 && !all(is.na(denom))) {
+    if (is.character(denom)) {
+      denom <- match(denom, colnames(data))
+    }
+    if (is.na(denom) || denom < 1 || denom > n_cols) {
+      stop("For Method 3, 'denom' must be NA, a valid column name, or a column index.")
+    }
   }
 
   BonValue <- qchisq(1 - alpha / (n_cols - 1), 1)
@@ -85,8 +90,8 @@ STEPR <- function(data, y, method = 1, family = "gaussian",
         # METHOD 2: Skip combination if either part has already been locked out
         if (method == 2 && (used_parts[i] || used_parts[j])) next
         
-        # METHOD 3: Skip if neither index matches your locked denominator
-        if (method == 3 && (i != denom && j != denom)) next
+        # METHOD 3: Skip if denom is set and neither index matches it
+        if (method == 3 && !is.na(denom) && (i != denom && j != denom)) next
         
         pair_lr <- log_data_all[, i] - log_data_all[, j]
         X_design <- cbind(current_base_X, pair_lr)
@@ -122,6 +127,16 @@ STEPR <- function(data, y, method = 1, family = "gaussian",
     p_num <- foo_pairs[1, 1]
     p_den <- foo_pairs[1, 2]
     
+    # UPDATED: Auto-set denom on step 1 if NA, and force denom to be the denominator
+    if (method == 3) {
+      if (is.na(denom)) {
+        denom <- p_den
+      } else if (p_num == denom) {
+        p_num <- p_den
+        p_den <- denom
+      }
+    }
+    
     # METHOD 2 LOCKOUT TRIGGER: Flag parts as permanently consumed
     if (method == 2) {
       used_parts[p_num] <- TRUE
@@ -149,7 +164,7 @@ STEPR <- function(data, y, method = 1, family = "gaussian",
     BIC        <- c(BIC, -2 * as.numeric(logLik(ratio.glm)) + log(n_rows) * (npar + 1))
     Bonferroni <- c(Bonferroni, -2 * as.numeric(logLik(ratio.glm)) + BonValue * (npar + 1))
     
-    # --- FIXED: HOOK TO EXTRACT CLOSE COMPETITORS WITH ALL CRITERIA ARRAYS ---
+    # --- HOOK TO EXTRACT CLOSE COMPETITORS WITH ALL CRITERIA ARRAYS ---
     if (jratio == 1 && nratios == 1 && top > 1) {
       # Filter out non-evaluated matrix cells (999999 placeholders) before sorting
       flat_logLiks <- as.vector(logLiks_step)
@@ -161,6 +176,13 @@ STEPR <- function(data, y, method = 1, family = "gaussian",
       
       # Extract 2D matrix part coordinates safely
       ratios.top <- arrayInd(top_flat_slice, dim(logLiks_step))
+      
+      # UPDATED: Ensure denom is always in the Denominator column for top competitors
+      if (method == 3 && !is.na(denom)) {
+        swap <- ratios.top[, 1] == denom
+        ratios.top[swap, ] <- ratios.top[swap, c(2, 1)]
+      }
+      
       rationames.top <- paste(colnames(data)[ratios.top[, 1]], colnames(data)[ratios.top[, 2]], sep = "/")
       rownames(ratios.top) <- rationames.top
       colnames(ratios.top) <- c("Numerator", "Denominator")
@@ -185,11 +207,13 @@ STEPR <- function(data, y, method = 1, family = "gaussian",
         # Build individual predictor log-ratio vector
         logratios.top[, k] <- log_data_all[, p_n] - log_data_all[, p_d]
         
-        # Pull direct raw fit values
-        deviance.top[k] <- deviances_step[p_n, p_d]
-        logLik.top[k]   <- logLiks_step[p_n, p_d]
+        # UPDATED: Pull direct raw fit values from the upper triangle (min, max)
+        r_idx <- min(p_n, p_d)
+        c_idx <- max(p_n, p_d)
+        deviance.top[k] <- deviances_step[r_idx, c_idx]
+        logLik.top[k]   <- logLiks_step[r_idx, c_idx]
         
-        # RESTORED: Compute exact AIC, BIC, and Bonferroni metrics for all alternatives
+        # Compute exact AIC, BIC, and Bonferroni metrics for all alternatives
         AIC.top[k]        <- logLik.top[k] + 2 * (npar_top + 1)
         BIC.top[k]        <- logLik.top[k] + log(n_rows) * (npar_top + 1)
         Bonferroni.top[k] <- logLik.top[k] + BonValue * (npar_top + 1)
@@ -212,7 +236,7 @@ STEPR <- function(data, y, method = 1, family = "gaussian",
       class(out) <- "STEPR"
       return(out)
     }
-    
+
     # Evaluate stopping criteria
     if (has_criterion && jratio > 1) {
       deciding <- 9999
