@@ -18,7 +18,7 @@ FINDALR <- function(data, weight = FALSE) {
   n_cols <- ncol(data_closed)
 
   # 2. COMPUTE THE BENCHMARK FULL LOG-RATIO GEOMETRY
-  data.lra <- LRA(data_closed, weight = weight)
+  data.lra <- LRA(data_closed, nd = min(nrow(data_closed), ncol(data_closed))-1, weight = weight)
   data.lra.rpc <- data.lra$rowpcoord 
   totvar <- sum(data.lra$sv^2)
   

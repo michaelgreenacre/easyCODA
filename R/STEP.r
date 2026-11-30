@@ -244,8 +244,10 @@ STEP <- function (data, datatarget = data, previous = NA, previous.wt = NA,
         procrust[j] <- protest(data.rpc, foorats.rpc, permutations = 0)$t0
     }
     if (top == 1) {
-        return(list(names = rationames, ratios = ratios, logratios = logratios, 
-            R2max = R2max, pro.cor = procrust, totvar = ldata.totvar))
+        out <- list(names = rationames, ratios = ratios, logratios = logratios, 
+            R2max = R2max, pro.cor = procrust, totvar = ldata.totvar)
+        class(out) <- "STEP"
+        return(out)
     }
     if (nsteps < nratios & top > 1) {
         R2.top <- sort(R2, decreasing = TRUE)[1:top]
@@ -273,9 +275,11 @@ STEP <- function (data, datatarget = data, previous = NA, previous.wt = NA,
                 permutations = 0)$t0
         }
         colnames(logratios.top) <- rationames.top
-        return(list(names = rationames, ratios = ratios, logratios = logratios, 
+        out <- list(names = rationames, ratios = ratios, logratios = logratios, 
             R2max = R2max, pro.cor = procrust, names.top = rationames.top, 
             ratios.top = ratios.top, logratios.top = logratios.top, 
-            R2.top = R2.top, pro.cor.top = procrust.top, totvar = ldata.totvar))
+            R2.top = R2.top, pro.cor.top = procrust.top, totvar = ldata.totvar)
+        class(out) <- "STEP"
+        return(out)
     }
 }

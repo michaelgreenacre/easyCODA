@@ -1,5 +1,5 @@
-LRA <- function(data, nd = 2, weight = FALSE, suprow = NA, row.wt = NA, 
-                amalg = NA, supamalg = FALSE) {
+LRA <- function(data, nd = 2, weight = FALSE, 
+                suprow = NA, row.wt = NA, amalg = NA, supamalg = FALSE) {
 
   message("Note that the default weight option for easyCODA is now weight = \"FALSE\"")
   message("For weights equal to part averages, use weight = \"TRUE\"")

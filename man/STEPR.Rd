@@ -43,7 +43,7 @@ Overall significance level (default is 0.05)
 (For method 2) The sequence numbers of the logratios, if any, forced in using the previous option
 }
  \item{denom}{
-(For method 3) The sequence number of the part used in denominator; for use when additive logratios are forced in using previous option or to select a set of additive logratios with specific reference from the start
+(For method 3) The sequence number of the part used in denominator; for use when additive logratios are forced in using previous option or to select a set of additive logratios with specific reference from the start; default is NA and if no part is specified, the reference part of the first logratio selected is uses
 }
 }
 \details{

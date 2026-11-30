@@ -7,14 +7,15 @@ Logratio analysis
 Computation of unweighted or weighted logratio analysis of a samples-by-parts compositional data table.
 }
 \usage{
-LRA(data, nd = 2, weight = FALSE, suprow = NA, row.wt = NA, amalg = NA, supamalg = FALSE)
+LRA(data, nd = 2, weight = FALSE, suprow = NA, row.wt = NA, 
+    amalg = NA, supamalg = FALSE)
 }
 \arguments{
   \item{data}{
 A data frame or matrix of compositional data, with no zero values
 }
  \item{nd}{
-Number of dimensions for summary solution if not 2 (default)
+Number of dimensions for solution (default is 2)
 }
   \item{weight}{
 FALSE (default) for no differential part weighting (i.e., equal weights), TRUE for weights equal to compositional part means, or a user-provided vector of part weights

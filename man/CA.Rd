@@ -14,7 +14,7 @@ CA(data, nd = 2, suprow = NA, supcol = NA)
 A data frame or matrix of nonnegative data (no negative values)
 }
  \item{nd}{
-Number of dimensions for summary solution if not 2 (default)
+Number of dimensions for solution (default is 2)
 }
  \item{suprow}{
 Indices of rows that are supplementary points

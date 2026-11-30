@@ -1,4 +1,5 @@
-PCA <- function (data, nd = 2, weight = FALSE, row.wt = NA, suprow = NA, msg=TRUE) {
+PCA <- function (data, nd = 2, weight = FALSE, row.wt = NA, 
+                 suprow = NA, msg=TRUE) {
 
   if(msg) {
     message("Note that the default weight option for easyCODA is now weight = \"FALSE\"")

@@ -7,14 +7,15 @@ Principal component analysis
 Computation of unweighted or weighted principal component analysis of a matrix of interval-scale data (e.g., a matrix of logratios).
 }
 \usage{
-PCA(data, nd = 2, weight = FALSE, row.wt = NA, suprow = NA, msg = TRUE)
+PCA(data, nd = 2, weight = FALSE, row.wt = NA, 
+    suprow = NA, msg = TRUE)
 }
 \arguments{
   \item{data}{
 A matrix of interval-scale data, or logratio object from functions \code{ALR}, \code{CLR} or \code{LR}
 }
  \item{nd}{
-Number of dimensions for summary solution if not 2 (default)
+Number of dimensions for solution (default is 2)
 }
   \item{weight}{
 FALSE (default) for no differential part weighting (i.e., equal weights), TRUE for weights equal to compositional part means, or a user-provided vector of part weights
