@@ -167,7 +167,7 @@ STEP <- function (data, datatarget = data, previous = NA, previous.wt = NA,
                   }
                   foologratios <- cbind(logratios, log(data[, 
                     i]/data[, j]))
-                  foo <- rda(ldata, foologratios)
+                  foo <- suppressMessages(rda(ldata, foologratios))
                   R2[i, j] <- foo$CCA$tot.chi/foo$tot.chi
                 }
             }
